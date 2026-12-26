@@ -1,0 +1,161 @@
+# Smart File Organizer - configuration
+# Paths in `layout` are relative to the selected root directory and use "/".
+
+# --- Target hierarchy --------------------------------------------------------
+layout:
+  Projects: "01_Projects"                 # named projects go to 01_Projects/<Project>/
+  Work_Documents: "02_Work_Documents"
+  Reports: "02_Work_Documents/Reports"
+  Presentations: "02_Work_Documents/Presentations"
+  Excel_Files: "02_Work_Documents/Excel"
+  Technical_Documents: "02_Work_Documents/Technical_Documents"
+  PDF_Documents: "02_Work_Documents/PDF"
+  Financial_Documents: "02_Work_Documents/Financial"
+  Training_Materials: "04_Learning_Training"
+  Meeting_Notes: "05_Meeting_Notes"
+  Archives: "06_Archives"
+  Miscellaneous: "07_Miscellaneous"
+  Personal_Documents: "personal_sks"      # original sub-folders are kept below it
+
+other_projects_folder: "Other_Projects"   # project documents with no identified project
+reports_folder: "99_Organization_Reports"
+quarantine_folder: "_quarantine"
+
+# Where plans, manifests and logs are kept. Empty = per-user application data
+# folder (%LOCALAPPDATA%\SmartFileOrganizer on Windows), outside the scanned root.
+state_dir: ""
+
+# --- Projects ----------------------------------------------------------------
+projects:
+  known: ["Jefferies"]                    # always recognised, high confidence
+  auto_detect: true                       # propose new project folders from evidence
+  auto_detect_min_files: 3                # files whose name contains the folder name
+  generic_folder_names:                   # never treated as project names
+    [documents, document, docs, downloads, desktop, pictures, photos, videos, music,
+     misc, miscellaneous, other, others, new, old, temp, tmp, backup, archive, archives,
+     work, files, data, shared, personal, private, onedrive, reports, report, excel,
+     presentations, notes, scans, attachments, images, projects, project, clients, client]
+
+# --- Confidence thresholds ---------------------------------------------------
+confidence:
+  high: 0.75      # >= high: action pre-approved in the preview
+  medium: 0.5     # >= medium: needs user confirmation; below: keep in place, manual review
+
+# --- Classification rules ----------------------------------------------------
+# Order matters: on equal scores the category listed first wins.
+# keywords: whole-word match on the file name (score 0.6, +0.1 per extra match)
+#           and on parent folder names (0.3). Multi-word phrases are allowed.
+# extensions: score added when the file has that extension.
+categories:
+  Personal_Documents:
+    subcategories:
+      Identity_Documents: [aadhaar, aadhar, pan, pancard, pan card, passport, voter id,
+                           driving licence, driving license, visa, birth certificate]
+      Financial_Records: [bank statement, account statement, payslip, payslips, salary slip,
+                          salaryslip, salary, form16, form 16, itr, tax return, 26as, epf, uan,
+                          credit card statement, loan statement, home loan]
+      Employment: [resume, cv, curriculum vitae, offer letter, relieving letter,
+                   appointment letter, experience letter]
+      Medical_Insurance: [medical, prescription, lab report, hospital, discharge summary,
+                          health insurance, insurance policy, life insurance]
+      Education: [marksheet, mark sheet, degree certificate, transcript, diploma]
+      Certificates: [certificate]
+      Private_Correspondence: [personal letter, private]
+    photo_name_patterns: ['^img[_-]?\d{3,}', '^dsc[_n]?\d{3,}', '^pxl_\d{6,}', '^whatsapp image', '^photo[_-]\d{4,}']
+    photo_extensions: [.jpg, .jpeg, .heic, .png]
+    photo_folders: [camera roll, whatsapp images, family, vacation, holiday]
+    # Signals that a file belongs to work; they cap personal confidence.
+    work_conflict_keywords: [confidential, client, internal, neoxam, proposal, rfp, project]
+  Projects:
+    keywords: [project, sow, statement of work, implementation, go live, golive, uat, cutover]
+  Meeting_Notes:
+    keywords: [mom, minutes, meeting, meeting notes, agenda, standup, call notes, notes]
+    extensions: {.docx: 0.2, .doc: 0.2, .txt: 0.2, .md: 0.2, .pdf: 0.2, .one: 0.3}
+  Training_Materials:
+    keywords: [training, course, tutorial, learning, workshop, webinar, onboarding,
+               lesson, certification, handbook]
+    extensions: {.pdf: 0.2, .pptx: 0.2, .mp4: 0.2, .docx: 0.2}
+  Reports:
+    keywords: [report, reports, analysis, summary, assessment, status report, mis,
+               dashboard, review, kpi]
+    extensions: {.pdf: 0.2, .docx: 0.2, .doc: 0.2, .xlsx: 0.2, .pptx: 0.2}
+  Technical_Documents:
+    keywords: [spec, specification, specifications, design, architecture, api, install,
+               installation, configuration, config, manual, guide, runbook, sop,
+               release notes, technical, deployment, upgrade, migration, schema]
+    extensions: {.pdf: 0.2, .docx: 0.2, .doc: 0.2, .md: 0.2, .sql: 0.5, .xml: 0.3,
+                 .json: 0.3, .yaml: 0.3, .yml: 0.3, .xsd: 0.5, .wsdl: 0.5}
+  Financial_Documents:
+    keywords: [invoice, invoices, purchase order, po, quotation, quote, budget, expense,
+               expenses, reimbursement, billing, forecast, pnl, costing]
+    extensions: {.pdf: 0.2, .xlsx: 0.2, .xls: 0.2, .docx: 0.2}
+  Presentations:
+    keywords: [deck, presentation, slides, pitch, keynote]
+    extensions: {.ppt: 0.6, .pptx: 0.6, .pps: 0.6, .ppsx: 0.6, .odp: 0.6, .key: 0.6}
+  Excel_Files:
+    keywords: [tracker, workbook, sheet]
+    extensions: {.xls: 0.6, .xlsx: 0.6, .xlsm: 0.6, .xlsb: 0.6, .ods: 0.6, .csv: 0.6}
+  Archives:
+    keywords: [archive, archived, backup]
+    extensions: {.zip: 0.6, .7z: 0.6, .rar: 0.6, .tar: 0.6, .gz: 0.6, .tgz: 0.6, .bz2: 0.6}
+  Work_Documents:
+    keywords: [contract, agreement, memo, policy, rfi, rfp, proposal, nda, process, procedure]
+    extensions: {.doc: 0.6, .docx: 0.6, .odt: 0.6, .rtf: 0.6, .txt: 0.4, .md: 0.4}
+  PDF_Documents:
+    keywords: []
+    extensions: {.pdf: 0.6}
+  Miscellaneous:
+    keywords: []
+    extensions: {}
+
+# --- Content-based classification (local only, never sent anywhere) ----------
+content:
+  enabled: false
+  max_bytes: 1048576          # read at most this much text per file
+  extensions: [.txt, .md, .csv, .pdf, .docx]
+
+# --- Cleanup -----------------------------------------------------------------
+cleanup:
+  temp_name_patterns: ['^~\$', '^~.*\.tmp$', '\.tmp$', '^\.~lock\..*#$', '^thumbs\.db$', '^\.ds_store$', '\.crdownload$', '\.partial$']
+  temp_min_age_days: 7        # temp files younger than this are left alone
+  zero_byte_keep_names: [.gitkeep, .keep, __init__.py, .nomedia, desktop.ini]
+
+# --- Duplicates --------------------------------------------------------------
+duplicates:
+  min_size: 1                 # bytes; smaller files are not compared
+  copy_name_patterns: ['^copy of ', ' - copy( \(\d+\))?$', ' \(\d+\)$', '_copy\d*$', '_\d$']
+
+# --- Naming ------------------------------------------------------------------
+naming:
+  noise_words: [final, new, latest, copy, draft, updated, update, revised, rev, old,
+                v, ver, version, fin, last, ok, temp, tmp, edit, edited]
+  generic_stems: ['^document\d*$', '^untitled\d*$', '^book\d*$', '^presentation\d*$',
+                  '^new microsoft .*', '^scan\d*$', '^image\d*$', '^doc\d*$', '^file\d*$']
+  max_name_length: 80
+  pattern: "{project}_{description}_{date}"   # date = YYYYMMDD of last modification
+
+# --- Exclusions --------------------------------------------------------------
+exclude:
+  dir_names: [windows, program files, program files (x86), programdata, appdata,
+              $recycle.bin, system volume information, recovery, perflogs, msocache,
+              .git, .svn, .hg, node_modules, __pycache__, .venv, venv, .idea, .vscode,
+              .cache, .tox, library, applications, system, .trash, .trashes, .onedrive,
+              .spotlight-v100, .fseventsd, lost+found, proc, sys, dev, bin, sbin, usr, etc, var, boot]
+  file_names: [desktop.ini, ntuser.dat, pagefile.sys, hiberfil.sys, swapfile.sys]
+  skip_hidden: true
+  skip_system: true
+
+# --- OneDrive ----------------------------------------------------------------
+onedrive:
+  move_online_only: false      # online-only (not downloaded) files are reported, not moved
+  # Microsoft Graph (optional; needs an Azure AD app registration, see README)
+  client_id: ""
+  tenant: "organizations"
+  scopes: ["Files.ReadWrite"]
+
+# --- Execution ---------------------------------------------------------------
+execution:
+  verify: hash                 # hash | metadata  (check after every move)
+
+privacy:
+  mask_digits_in_personal_paths: true   # 1234567890 -> ****** in logs and reports
